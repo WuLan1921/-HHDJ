@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>暗夜 - 抢单中心</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .grab-container {
+            width: 100%;
+            min-height: 100vh;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            color: #fff;
+        }
+        .grab-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .grab-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        .footer {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="grab-container">
+        <div class="grab-header">
+            <h2>抢单中心</h2>
+            <p>实时任务，先到先得</p>
+        </div>
+        
+        <div class="grab-list" id="grabList">
+            <!-- 订单数据将通过JavaScript动态添加 -->
+        </div>
+        
+        <div class="footer">
+            <button class="footer-btn" onclick="window.location.href='home.html'">
+                <div class="icon">🏠</div>
+                <span>首页</span>
+            </button>
+            <button class="footer-btn" onclick="window.location.href='orders.html'">
+                <div class="icon">📋</div>
+                <span>订单</span>
+            </button>
+            <button class="footer-btn active" onclick="window.location.href='grab.html'">
+                <div class="icon">⚡</div>
+                <span>抢单</span>
+            </button>
+            <button class="footer-btn" onclick="window.location.href='wallet.html'">
+                <div class="icon">💰</div>
+                <span>钱包</span>
+            </button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // 主题颜色选项
+        const themes = {
+            blue: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            purple: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+            pink: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+            white: 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)'
+        };
+        
+        // 获取当前登录用户
+        function getCurrentUser() {
+            const user = localStorage.getItem('user') || sessionStorage.getItem('user');
+            return user ? JSON.parse(user) : null;
+        }
+        
+        // 加载可抢订单
+        function loadAvailableOrders() {
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            const grabList = document.getElementById('grabList');
+            const currentUser = getCurrentUser();
+            
+            // 过滤出待处理的订单
+            const availableOrders = orders.filter(order => order.status === 'pending');
+            
+            if (availableOrders.length === 0) {
+                grabList.innerHTML = '<div class="empty-state"><p>暂无可抢订单</p></div>';
+                return;
+            }
+            
+            grabList.innerHTML = availableOrders.map(order => `
+                <div class="grab-item" data-order-id="${order.id}">
+                    <div class="grab-header">
+                        <span class="grab-name">${order.name || '技术服务订单'}</span>
+                        <span class="grab-reward">¥${order.amount.toFixed(2)}</span>
+                    </div>
+                    <div class="grab-info">
+                        <p>需求：${order.description || '技术支持服务'}</p>
+                        <p>客户：${order.customer || '未知客户'}</p>
+                        <p>发布时间：${order.createTime}</p>
+                    </div>
+                    <button class="grab-btn" onclick="grabOrder(${order.id})">立即抢单</button>
+                </div>
+            `).join('');
+        }
+        
+        // 抢单功能
+        function grabOrder(orderId) {
+            const currentUser = getCurrentUser();
+            if (!currentUser) {
+                alert('请先登录');
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            const orderIndex = orders.findIndex(order => order.id === orderId);
+            
+            if (orderIndex === -1) {
+                alert('订单不存在');
+                return;
+            }
+            
+            const order = orders[orderIndex];
+            
+            if (order.status !== 'pending') {
+                alert('该订单已被抢走');
+                loadAvailableOrders();
+                return;
+            }
+            
+            // 更新订单状态
+            orders[orderIndex].status = 'in_progress';
+            orders[orderIndex].grabber = currentUser.username;
+            orders[orderIndex].grabTime = new Date().toLocaleString();
+            
+            // 保存订单数据
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            // 添加到用户的订单列表
+            const userOrders = JSON.parse(localStorage.getItem('userOrders') || '[]');
+            userOrders.push({
+                ...orders[orderIndex],
+                userId: currentUser.id
+            });
+            localStorage.setItem('userOrders', JSON.stringify(userOrders));
+            
+            alert('抢单成功！');
+            loadAvailableOrders();
+        }
+        
+        // 检查登录状态
+        function checkLoginStatus() {
+            const user = localStorage.getItem('user') || sessionStorage.getItem('user');
+            if (!user) {
+                window.location.href = 'index.html';
+            }
+        }
+        
+        // 加载保存的主题
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'blue';
+            document.body.style.background = themes[savedTheme];
+        }
+        
+        // 页面加载时检查登录状态和加载主题
+        window.onload = function() {
+            checkLoginStatus();
+            loadTheme();
+            loadAvailableOrders();
+            
+            // 定时刷新订单列表（每30秒）
+            setInterval(loadAvailableOrders, 30000);
+        };
+    </script>
+</body>
+</html>

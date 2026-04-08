@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天枢 - 主页</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .home-container {
+            width: 100%;
+            min-height: 100vh;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            color: #fff;
+        }
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .task-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .data-overview {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .footer {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="home-container">
+        <div class="header">
+            <h1>暗夜</h1>
+            <button class="theme-toggle" onclick="openThemeSelector()">🎨</button>
+        </div>
+        
+        <div class="welcome-section">
+            <h2 id="welcomeMessage">晚上好, 欢迎回来 👋</h2>
+            <div class="tags">
+                <span class="tag gold">金牌</span>
+                <span class="tag peak">巅峰</span>
+                <span class="tag devil">魔王</span>
+            </div>
+            <p>愿今晚的订单源源不断，加油 ✨</p>
+            
+            <div class="status-section">
+                <button class="status-btn offline">休息离线</button>
+                <button class="status-btn online">在线接单</button>
+            </div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="icon">📊</div>
+                <div class="label">累计完成</div>
+                <div class="value">0 单</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">💰</div>
+                <div class="label">总收入</div>
+                <div class="value">¥0.00</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">💸</div>
+                <div class="label">可提现</div>
+                <div class="value">¥0.00</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">🔒</div>
+                <div class="label">冻结中</div>
+                <div class="value">¥0.00</div>
+            </div>
+        </div>
+        
+        <div class="task-section">
+            <div class="section-header">
+                <h3>当前任务</h3>
+                <a href="orders.html">全部订单</a>
+            </div>
+            <div class="task-card">
+                <div class="play-icon">▶️</div>
+                <div class="message">暂无进行中的订单</div>
+                <div class="message">请保持在线状态等待派单</div>
+            </div>
+            
+            <div class="section-header">
+                <h3>抢单中心</h3>
+                <a href="grab.html">去抢单</a>
+            </div>
+            <div class="task-card">
+                <div class="play-icon">⚡</div>
+                <div class="message">点击上方 "去抢单" 查看最新订单</div>
+                <div class="message">实时任务，先到先得</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <button class="footer-btn active" onclick="window.location.href='home.html'">
+                <div class="icon">🏠</div>
+                <span>首页</span>
+            </button>
+            <button class="footer-btn" onclick="window.location.href='orders.html'">
+                <div class="icon">📋</div>
+                <span>订单</span>
+            </button>
+            <button class="footer-btn" onclick="window.location.href='grab.html'">
+                <div class="icon">⚡</div>
+                <span>抢单</span>
+            </button>
+            <button class="footer-btn" onclick="window.location.href='wallet.html'">
+                <div class="icon">💰</div>
+                <span>钱包</span>
+            </button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // 主题颜色选项
+        const themes = {
+            blue: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            purple: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+            pink: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+            white: 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)'
+        };
+        
+        // 检查登录状态
+        function checkLoginStatus() {
+            const user = localStorage.getItem('user') || sessionStorage.getItem('user');
+            if (!user) {
+                window.location.href = 'index.html';
+            }
+        }
+        
+        // 加载保存的主题
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'blue';
+            document.body.style.background = themes[savedTheme];
+        }
+        
+        // 打开主题选择器
+        function openThemeSelector() {
+            // 创建主题选择器模态框
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'flex';
+            modal.style.position = 'fixed';
+            modal.style.top = '0';
+            modal.style.left = '0';
+            modal.style.right = '0';
+            modal.style.bottom = '0';
+            modal.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
+            modal.style.alignItems = 'center';
+            modal.style.justifyContent = 'center';
+            modal.style.zIndex = '1000';
+            
+            const modalContent = document.createElement('div');
+            modalContent.className = 'modal-content';
+            modalContent.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+            modalContent.style.backdropFilter = 'blur(10px)';
+            modalContent.style.borderRadius = '20px';
+            modalContent.style.padding = '30px';
+            modalContent.style.width = '90%';
+            modalContent.style.maxWidth = '400px';
+            modalContent.style.border = '1px solid rgba(255, 255, 255, 0.2)';
+            
+            modalContent.innerHTML = `
+                <h3 style="text-align: center; margin-bottom: 20px;">选择主题颜色</h3>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 30px;">
+                    <button onclick="selectTheme('blue')" style="padding: 20px; border-radius: 10px; border: none; background: ${themes.blue}; cursor: pointer;">蓝色</button>
+                    <button onclick="selectTheme('purple')" style="padding: 20px; border-radius: 10px; border: none; background: ${themes.purple}; cursor: pointer; color: #333;">紫色</button>
+                    <button onclick="selectTheme('pink')" style="padding: 20px; border-radius: 10px; border: none; background: ${themes.pink}; cursor: pointer;">粉色</button>
+                    <button onclick="selectTheme('white')" style="padding: 20px; border-radius: 10px; border: none; background: ${themes.white}; cursor: pointer; color: #333;">白色</button>
+                </div>
+                <div style="display: flex; justify-content: center;">
+                    <button onclick="this.parentElement.parentElement.parentElement.remove()" style="background-color: rgba(255, 255, 255, 0.2); color: #fff; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer;">取消</button>
+                </div>
+            `;
+            
+            modal.appendChild(modalContent);
+            document.body.appendChild(modal);
+        }
+        
+        // 选择主题
+        function selectTheme(theme) {
+            localStorage.setItem('theme', theme);
+            document.body.style.background = themes[theme];
+            
+            // 关闭模态框
+            const modal = document.querySelector('.modal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+        
+        // 页面加载时检查登录状态和加载主题
+        window.onload = function() {
+            checkLoginStatus();
+            loadTheme();
+            loadUserInfo();
+            
+            // 定时刷新用户数据（每30秒）
+            setInterval(() => {
+                const user = localStorage.getItem('user') || sessionStorage.getItem('user');
+                if (user) {
+                    const userData = JSON.parse(user);
+                    loadUserStats(userData.id);
+                }
+            }, 30000);
+        };
+        
+        // 加载用户信息
+        function loadUserInfo() {
+            const user = localStorage.getItem('user') || sessionStorage.getItem('user');
+            if (user) {
+                const userData = JSON.parse(user);
+                const welcomeMessage = document.getElementById('welcomeMessage');
+                if (welcomeMessage) {
+                    welcomeMessage.textContent = `晚上好, ${userData.name} 👋`;
+                }
+                
+                // 加载用户统计数据
+                loadUserStats(userData.id);
+            }
+        }
+        
+        // 加载用户统计数据
+        function loadUserStats(userId) {
+            const userOrders = JSON.parse(localStorage.getItem('userOrders') || '[]');
+            
+            // 过滤出当前用户的订单
+            const myOrders = userOrders.filter(order => order.userId === userId);
+            
+            // 计算统计数据
+            const completedOrders = myOrders.filter(order => order.status === 'completed');
+            const inProgressOrders = myOrders.filter(order => order.status === 'in_progress');
+            
+            const totalCompleted = completedOrders.length;
+            const totalIncome = completedOrders.reduce((sum, order) => sum + order.amount, 0);
+            const withdrawable = totalIncome; // 简化处理，假设所有完成的订单都可以提现
+            const frozen = inProgressOrders.reduce((sum, order) => sum + order.amount, 0);
+            
+            // 更新页面显示
+            const statCards = document.querySelectorAll('.stat-card');
+            if (statCards.length >= 4) {
+                statCards[0].querySelector('.value').textContent = `${totalCompleted} 单`;
+                statCards[1].querySelector('.value').textContent = `¥${totalIncome.toFixed(2)}`;
+                statCards[2].querySelector('.value').textContent = `¥${withdrawable.toFixed(2)}`;
+                statCards[3].querySelector('.value').textContent = `¥${frozen.toFixed(2)}`;
+            }
+            
+            // 更新当前任务显示
+            updateCurrentTask(inProgressOrders);
+        }
+        
+        // 更新当前任务显示
+        function updateCurrentTask(inProgressOrders) {
+            const taskCard = document.querySelector('.task-section .task-card');
+            if (!taskCard) return;
+            
+            if (inProgressOrders.length > 0) {
+                const currentOrder = inProgressOrders[0];
+                taskCard.innerHTML = `
+                    <div class="play-icon">▶️</div>
+                    <div class="message">${currentOrder.name || '技术服务订单'}</div>
+                    <div class="order-amount">¥${currentOrder.amount.toFixed(2)}</div>
+                `;
+            } else {
+                taskCard.innerHTML = `
+                    <div class="play-icon">▶️</div>
+                    <div class="message">暂无进行中的订单</div>
+                    <div class="message">请保持在线状态等待派单</div>
+                `;
+            }
+        }
+    </script>
+    
+    <style>
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            margin-right: 20px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</body>
+</html>

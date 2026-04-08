@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>暗夜 - 排行榜</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .ranking-container {
+            width: 100%;
+            min-height: 100vh;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            color: #fff;
+        }
+        .ranking-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .ranking-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        .ranking-item.top {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        .footer {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="ranking-container">
+        <div class="ranking-header">
+            <h2>本月排行榜</h2>
+            <p>看看谁是真正的接单王</p>
+        </div>
+        
+        <div class="ranking-list">
+            <div class="ranking-item top">
+                <div class="crown">👑</div>
+                <div class="ranking-avatar">👦</div>
+                <div class="ranking-info">
+                    <div class="name">好好俱乐部-小骨</div>
+                    <div class="amount">¥8,431.8</div>
+                    <div class="orders">21 单</div>
+                </div>
+            </div>
+            
+            <div class="ranking-item">
+                <div class="ranking-avatar">👨</div>
+                <div class="ranking-info">
+                    <div class="name">好好俱乐部-小鱼</div>
+                    <div class="amount">¥7,107.2</div>
+                    <div class="orders">18 单</div>
+                </div>
+            </div>
+            
+            <div class="ranking-item">
+                <div class="ranking-avatar">👩</div>
+                <div class="ranking-info">
+                    <div class="name">好好俱乐部-小琳</div>
+                    <div class="amount">¥6,892.5</div>
+                    <div class="orders">16 单</div>
+                </div>
+            </div>
+            
+            <div class="ranking-item">
+                <div class="ranking-avatar">👱</div>
+                <div class="ranking-info">
+                    <div class="name">好好俱乐部-小威</div>
+                    <div class="amount">¥5,763.9</div>
+                    <div class="orders">14 单</div>
+                </div>
+            </div>
+            
+            <div class="ranking-item">
+                <div class="ranking-avatar">👮</div>
+                <div class="ranking-info">
+                    <div class="name">好好俱乐部-小勇</div>
+                    <div class="amount">¥4,987.3</div>
+                    <div class="orders">12 单</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <button class="footer-btn" onclick="window.location.href='home.html'">
+                <div class="icon">🏠</div>
+                <span>首页</span>
+            </button>
+            <button class="footer-btn" onclick="window.location.href='orders.html'">
+                <div class="icon">📋</div>
+                <span>订单</span>
+            </button>
+            <button class="footer-btn" onclick="window.location.href='grab.html'">
+                <div class="icon">⚡</div>
+                <span>抢单</span>
+            </button>
+            <button class="footer-btn active" onclick="window.location.href='ranking.html'">
+                <div class="icon">🏆</div>
+                <span>排行</span>
+            </button>
+            <button class="footer-btn" onclick="window.location.href='wallet.html'">
+                <div class="icon">💰</div>
+                <span>钱包</span>
+            </button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // 主题颜色选项
+        const themes = {
+            blue: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            purple: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+            pink: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+            white: 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)'
+        };
+        
+        // 检查登录状态
+        function checkLoginStatus() {
+            const user = localStorage.getItem('user') || sessionStorage.getItem('user');
+            if (!user) {
+                window.location.href = 'index.html';
+            }
+        }
+        
+        // 加载保存的主题
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'blue';
+            document.body.style.background = themes[savedTheme];
+        }
+        
+        // 页面加载时检查登录状态和加载主题
+        window.onload = function() {
+            checkLoginStatus();
+            loadTheme();
+        };
+    </script>
+</body>
+</html>
