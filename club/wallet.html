@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>暗夜 - 我的钱包</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .wallet-container {
+            width: 100%;
+            min-height: 100vh;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            color: #fff;
+        }
+        .balance-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        .wallet-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .footer {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="wallet-container">
+        <div class="wallet-header">
+            <h2>我的钱包</h2>
+            <button class="withdraw-btn" onclick="showWithdrawModal()">申请提现</button>
+        </div>
+        
+        <div class="balance-card">
+            <h3>可提现余额</h3>
+            <div class="amount">¥0.00</div>
+            <span class="security-badge">安全账户</span>
+        </div>
+        
+        <div class="wallet-item">
+            <div class="icon">🔒</div>
+            <div class="info">
+                <div class="label">冻结中金额</div>
+                <div class="value">¥0.00</div>
+            </div>
+            <div class="desc">收入实时冻结</div>
+        </div>
+        
+        <div class="wallet-item">
+            <div class="icon">🛡️</div>
+            <div class="info">
+                <div class="label">押金余额</div>
+                <div class="value">¥300.00</div>
+            </div>
+        </div>
+        
+        <!-- 提现模态框 -->
+        <div id="withdrawModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h3>申请提现</h3>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>提现金额</label>
+                        <input type="number" placeholder="请输入提现金额">
+                    </div>
+                    <div class="form-group">
+                        <label>收款方式</label>
+                        <div class="payment-selector">
+                            <span>微信</span>
+                            <button class="change-btn">更换</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>上传收款码</label>
+                        <div class="upload-area">
+                            <button class="upload-btn">点击上传</button>
+                            <p>请上传清晰的收款码图片</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="cancel-btn" onclick="hideWithdrawModal()">取消</button>
+                    <button class="confirm-btn">确认提现</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <button class="footer-btn" onclick="window.location.href='home.html'">
+                <div class="icon">🏠</div>
+                <span>首页</span>
+            </button>
+            <button class="footer-btn" onclick="window.location.href='orders.html'">
+                <div class="icon">📋</div>
+                <span>订单</span>
+            </button>
+            <button class="footer-btn" onclick="window.location.href='grab.html'">
+                <div class="icon">⚡</div>
+                <span>抢单</span>
+            </button>
+            <button class="footer-btn active" onclick="window.location.href='wallet.html'">
+                <div class="icon">💰</div>
+                <span>钱包</span>
+            </button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // 主题颜色选项
+        const themes = {
+            blue: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            purple: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+            pink: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+            white: 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)'
+        };
+        
+        // 检查登录状态
+        function checkLoginStatus() {
+            const user = localStorage.getItem('user') || sessionStorage.getItem('user');
+            if (!user) {
+                window.location.href = 'index.html';
+            }
+        }
+        
+        // 加载保存的主题
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'blue';
+            document.body.style.background = themes[savedTheme];
+        }
+        
+        // 页面加载时检查登录状态和加载主题
+        window.onload = function() {
+            checkLoginStatus();
+            loadTheme();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<view class="container">
+  <view class="title">订单详情</view>
+  
+  <view class="order-card" wx:if="{{order}}">
+    <view class="card-section">
+      <view class="section-title">基本信息</view>
+      <view class="info-item">
+        <text class="info-label">订单名称：</text>
+        <text class="info-value">{{order.name}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">订单金额：</text>
+        <text class="info-value amount">¥{{order.amount}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">订单状态：</text>
+        <text class="info-value status">{{order.status === 'pending' ? '待接单' : '已接单'}}</text>
+      </view>
+    </view>
+    
+    <view class="card-section">
+      <view class="section-title">客户信息</view>
+      <view class="info-item">
+        <text class="info-label">联系方式：</text>
+        <text class="info-value">{{order.contact}}</text>
+      </view>
+    </view>
+    
+    <view class="card-section">
+      <view class="section-title">时间信息</view>
+      <view class="info-item">
+        <text class="info-label">创建时间：</text>
+        <text class="info-value">{{order.createTime}}</text>
+      </view>
+      <view class="info-item" wx:if="{{order.acceptTime}}">
+        <text class="info-label">接单时间：</text>
+        <text class="info-value">{{order.acceptTime}}</text>
+      </view>
+    </view>
+    
+    <view class="action-section" wx:if="{{order.status === 'pending'}}">
+      <button class="accept-btn" bindtap="acceptOrder">接受订单</button>
+      <button class="cancel-btn" bindtap="navigateBack">取消</button>
+    </view>
+    
+    <view class="action-section" wx:else>
+      <button class="cancel-btn" bindtap="navigateBack">返回列表</button>
+    </view>
+  </view>
+  
+  <view wx:if="{{!order}}" class="empty">
+    <text>订单不存在或已被删除</text>
+    <button class="back-btn" bindtap="navigateBack">返回列表</button>
+  </view>
+</view>

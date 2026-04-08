@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>暗夜 - 订单中心</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .orders-container {
+            width: 100%;
+            min-height: 100vh;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            color: #fff;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .order-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .order-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        .footer {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="orders-container">
+        <div class="orders-header">
+            <h2>订单中心</h2>
+            <button class="filter-btn">筛选</button>
+        </div>
+        
+        <div class="order-list" id="orderList">
+            <!-- 订单数据将通过JavaScript动态添加 -->
+        </div>
+        
+        <div class="footer">
+            <button class="footer-btn" onclick="window.location.href='home.html'">
+                <div class="icon">🏠</div>
+                <span>首页</span>
+            </button>
+            <button class="footer-btn active" onclick="window.location.href='orders.html'">
+                <div class="icon">📋</div>
+                <span>订单</span>
+            </button>
+            <button class="footer-btn" onclick="window.location.href='grab.html'">
+                <div class="icon">⚡</div>
+                <span>抢单</span>
+            </button>
+            <button class="footer-btn" onclick="window.location.href='wallet.html'">
+                <div class="icon">💰</div>
+                <span>钱包</span>
+            </button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // 主题颜色选项
+        const themes = {
+            blue: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            purple: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+            pink: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+            white: 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)'
+        };
+        
+        // 获取当前登录用户
+        function getCurrentUser() {
+            const user = localStorage.getItem('user') || sessionStorage.getItem('user');
+            return user ? JSON.parse(user) : null;
+        }
+        
+        // 加载用户订单
+        function loadUserOrders() {
+            const currentUser = getCurrentUser();
+            if (!currentUser) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            const userOrders = JSON.parse(localStorage.getItem('userOrders') || '[]');
+            const orderList = document.getElementById('orderList');
+            
+            // 过滤出当前用户的订单
+            const myOrders = userOrders.filter(order => order.userId === currentUser.id);
+            
+            if (myOrders.length === 0) {
+                orderList.innerHTML = '<div class="empty-state"><p>暂无订单</p></div>';
+                return;
+            }
+            
+            orderList.innerHTML = myOrders.map(order => {
+                let statusText = '';
+                let statusClass = '';
+                
+                switch(order.status) {
+                    case 'pending':
+                        statusText = '待处理';
+                        statusClass = 'pending';
+                        break;
+                    case 'in_progress':
+                        statusText = '进行中';
+                        statusClass = 'processing';
+                        break;
+                    case 'completed':
+                        statusText = '已完成';
+                        statusClass = 'completed';
+                        break;
+                    default:
+                        statusText = order.status;
+                        statusClass = '';
+                }
+                
+                return `
+                    <div class="order-item">
+                        <div class="order-header">
+                            <span class="order-id">订单号: ${order.orderId}</span>
+                            <span class="order-status ${statusClass}">${statusText}</span>
+                        </div>
+                        <div class="order-info">
+                            <span class="order-name">${order.name || '技术服务订单'}</span>
+                            <span class="order-amount">¥${order.amount.toFixed(2)}</span>
+                        </div>
+                        <div class="order-time">${order.grabTime ? '接单时间: ' + order.grabTime : '创建时间: ' + order.createTime}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // 检查登录状态
+        function checkLoginStatus() {
+            const user = localStorage.getItem('user') || sessionStorage.getItem('user');
+            if (!user) {
+                window.location.href = 'index.html';
+            }
+        }
+        
+        // 加载保存的主题
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'blue';
+            document.body.style.background = themes[savedTheme];
+        }
+        
+        // 页面加载时检查登录状态和加载主题
+        window.onload = function() {
+            checkLoginStatus();
+            loadTheme();
+            loadUserOrders();
+            
+            // 定时刷新订单列表（每30秒）
+            setInterval(loadUserOrders, 30000);
+        };
+    </script>
+</body>
+</html>

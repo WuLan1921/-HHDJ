@@ -1,0 +1,18 @@
+<view class="container">
+  <view class="title">双端口小程序</view>
+  <view class="subtitle">请选择您的角色</view>
+  
+  <view class="port-buttons">
+    <navigator url="/pages/client/index" class="port-btn client-btn">
+      <view class="btn-icon">👤</view>
+      <view class="btn-text">客户端口</view>
+      <view class="btn-desc">下单并查看优惠券</view>
+    </navigator>
+    
+    <navigator url="/pages/server/index" class="port-btn server-btn">
+      <view class="btn-icon">📦</view>
+      <view class="btn-text">接单端口</view>
+      <view class="btn-desc">查看并接受订单</view>
+    </navigator>
+  </view>
+</view>

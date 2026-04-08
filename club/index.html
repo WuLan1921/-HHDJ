@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>暗夜 - 好好俱乐部</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 40px 20px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .logo-section {
+            margin-bottom: 40px;
+        }
+        .logo {
+            width: 100px;
+            height: 100px;
+            background-color: #7928ca;
+            border-radius: 20px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+        .logo::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background-color: #fff;
+            border-radius: 50%;
+        }
+        .logo::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background-color: #7928ca;
+            border-radius: 50%;
+        }
+        .logo-section h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .logo-section p {
+            color: #aaa;
+            font-size: 16px;
+        }
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .form-group {
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #aaa;
+            font-size: 14px;
+        }
+        .club-selector {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #2a2a4a;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #3a3a5a;
+        }
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 15px;
+            background-color: #2a2a4a;
+            border: 1px solid #3a3a5a;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+        }
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #7928ca;
+            box-shadow: 0 0 0 2px rgba(121, 40, 202, 0.2);
+        }
+        .password-input {
+            position: relative;
+        }
+        .eye-btn {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .remember-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .checkbox-label input[type="checkbox"] {
+            width: auto;
+        }
+        .forgot-password {
+            color: #7928ca;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .register-section {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .register-link {
+            color: #7928ca;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        .admin-login-link {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+        .admin-login-link a {
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .login-btn {
+            background-color: #7928ca;
+            color: #fff;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .login-btn:hover {
+            background-color: #6a1b9a;
+        }
+        .login-btn:disabled {
+            background-color: #4a4a6a;
+            cursor: not-allowed;
+        }
+        .error-message {
+            color: #ff6347;
+            font-size: 14px;
+            margin-top: 10px;
+            text-align: center;
+        }
+        .success-message {
+            color: #4caf50;
+            font-size: 14px;
+            margin-top: 10px;
+            text-align: center;
+        }
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-login-link">
+        <a href="#" onclick="showAdminLoginModal()" style="color: red; font-weight: bold; font-size: 16px; padding: 8px 16px; background: rgba(255, 0, 0, 0.1); border-radius: 8px; text-decoration: none;">管理员登陆</a>
+    </div>
+    
+    <div class="login-container">
+        <div class="logo-section">
+            <div class="logo"></div>
+            <h2>暗夜 - 好好俱乐部</h2>
+            <p>欢迎回来，请登录您的账号</p>
+        </div>
+        
+        <div class="login-form">
+            <div class="form-group">
+                <label>俱乐部</label>
+                <div class="club-selector">
+                    <span style="font-weight: bold; color: #7928ca;">好好俱乐部</span>
+                    <span style="color: #aaa; font-size: 14px;">官方认证</span>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>手机号</label>
+                <input type="text" id="username" placeholder="请输入手机号码" required maxlength="11">
+            </div>
+            
+            <div class="form-group">
+                <label>密码</label>
+                <div class="password-input">
+                    <input type="password" id="password" placeholder="请输入密码" required>
+                    <button class="eye-btn" onclick="togglePassword()">👁</button>
+                </div>
+            </div>
+            
+            <div class="remember-section">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="rememberMe">
+                    <span>记住我</span>
+                </label>
+                <a href="#" class="forgot-password" onclick="showForgotPasswordModal()">忘记密码?</a>
+            </div>
+            
+            <div class="register-section">
+                <span>还没有账号?</span>
+                <a href="#" class="register-link" onclick="showRegisterModal()">立即注册</a>
+            </div>
+            
+            <div id="message" class="error-message" style="display: none;"></div>
+            
+            <button class="login-btn" id="loginBtn" onclick="handleLogin()">立即登录 →</button>
+        </div>
+    </div>
+    
+    <!-- 忘记密码模态框 -->
+    <div id="forgotPasswordModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>忘记密码</h3>
+            <div class="form-group">
+                <label>账号 / 手机号</label>
+                <input type="text" id="forgotUsername" placeholder="请输入账号或手机号">
+            </div>
+            <div class="form-group">
+                <label>新密码</label>
+                <input type="password" id="newPassword" placeholder="请输入新密码">
+            </div>
+            <div class="form-group">
+                <label>确认新密码</label>
+                <input type="password" id="confirmPassword" placeholder="请确认新密码">
+            </div>
+            <div id="forgotMessage" class="error-message" style="display: none;"></div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="hideForgotPasswordModal()">取消</button>
+                <button class="confirm-btn" onclick="resetPassword()">重置密码</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 注册模态框 -->
+    <div id="registerModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>用户注册</h3>
+            <div class="form-group">
+                <label>姓名</label>
+                <input type="text" id="registerName" placeholder="请输入真实姓名">
+            </div>
+            <div class="form-group">
+                <label>手机号</label>
+                <input type="text" id="registerUsername" placeholder="请输入11位手机号码" maxlength="11">
+            </div>
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" id="registerPassword" placeholder="密码必须包含大小写字母和数字，不少于8位">
+            </div>
+            <div class="form-group">
+                <label>确认密码</label>
+                <input type="password" id="registerConfirmPassword" placeholder="请再次输入密码">
+            </div>
+            <div id="registerMessage" class="error-message" style="display: none;"></div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="hideRegisterModal()">取消</button>
+                <button class="confirm-btn" onclick="register()">注册</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 管理员登录模态框 -->
+    <div id="adminLoginModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>管理员登录</h3>
+            <div class="form-group">
+                <label>管理员账号</label>
+                <input type="text" id="adminLoginUsername" placeholder="请输入管理员账号">
+            </div>
+            <div class="form-group">
+                <label>管理员密码</label>
+                <input type="password" id="adminLoginPassword" placeholder="请输入管理员密码">
+            </div>
+            <div class="form-group">
+                <label>权限密码</label>
+                <input type="password" id="adminAccessCode" placeholder="请输入权限密码">
+            </div>
+            <div id="adminLoginMessage" class="error-message" style="display: none;"></div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="hideAdminLoginModal()">取消</button>
+                <button class="confirm-btn" onclick="adminLogin()">登录</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

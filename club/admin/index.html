@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>好好俱乐部 - 管理后台</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .admin-container {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #1a1a2e;
+            color: #fff;
+        }
+        .admin-header {
+            padding: 20px;
+            background-color: #16213e;
+            border-bottom: 1px solid #3a3a5a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .admin-header h1 {
+            font-size: 24px;
+        }
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .admin-user span {
+            font-size: 14px;
+            color: #aaa;
+        }
+        .admin-user button {
+            background-color: #7928ca;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .admin-nav {
+            background-color: #16213e;
+            padding: 15px 20px;
+            border-bottom: 1px solid #3a3a5a;
+        }
+        .nav-tabs {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-tab {
+            background: none;
+            border: none;
+            color: #aaa;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 10px 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .nav-tab.active {
+            color: #7928ca;
+            border-bottom-color: #7928ca;
+        }
+        .admin-content {
+            padding: 20px;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .card {
+            background-color: #2a2a4a;
+            border-radius: 12px;
+            border: 1px solid #3a3a5a;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .card-header h3 {
+            font-size: 18px;
+        }
+        .add-btn {
+            background-color: #7928ca;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .table th,
+        .table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #3a3a5a;
+        }
+        .table th {
+            background-color: #1e1e3e;
+            font-weight: bold;
+        }
+        .table tr:hover {
+            background-color: #1e1e3e;
+        }
+        .action-btn {
+            background: none;
+            border: none;
+            color: #7928ca;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background-color: #2a2a4a;
+            border-radius: 16px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            border: 1px solid #3a3a5a;
+        }
+        .modal-content h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #aaa;
+            font-size: 14px;
+        }
+        input[type="text"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 12px;
+            background-color: #1e1e3e;
+            border: 1px solid #3a3a5a;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+        }
+        .modal-footer {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+        .cancel-btn {
+            background-color: #2a2a4a;
+            color: #aaa;
+            border: 1px solid #3a3a5a;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .confirm-btn {
+            background-color: #7928ca;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .success-message {
+            background-color: #4caf50;
+            color: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1>好好俱乐部管理后台</h1>
+            <div class="admin-user">
+                <span>当前管理员: admin</span>
+                <button onclick="logout()">退出登录</button>
+            </div>
+        </div>
+        
+        <div class="admin-nav">
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="switchTab('members')">成员管理</button>
+                <button class="nav-tab" onclick="switchTab('orders')">订单管理</button>
+                <button class="nav-tab" onclick="switchTab('admin')">管理员设置</button>
+                <button class="nav-tab" onclick="switchTab('settings')">系统设置</button>
+            </div>
+        </div>
+        
+        <div class="admin-content">
+            <!-- 成员管理 -->
+            <div id="members" class="content-section active">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>俱乐部成员</h3>
+                        <button class="add-btn" onclick="showAddMemberModal()">添加成员</button>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>姓名</th>
+                                <th>账号</th>
+                                <th>角色</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="memberTableBody">
+                            <!-- 成员数据将通过JavaScript动态添加 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- 订单管理 -->
+            <div id="orders" class="content-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>订单管理</h3>
+                        <button class="add-btn" onclick="showAddOrderModal()">添加订单</button>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>订单号</th>
+                                <th>客户</th>
+                                <th>金额</th>
+                                <th>状态</th>
+                                <th>创建时间</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderTableBody">
+                            <!-- 订单数据将通过JavaScript动态添加 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- 管理员设置 -->
+            <div id="admin" class="content-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>管理员管理</h3>
+                        <button class="add-btn" onclick="showAddAdminModal()">添加管理员</button>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>账号</th>
+                                <th>创建时间</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody">
+                            <!-- 管理员数据将通过JavaScript动态添加 -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>权限转让</h3>
+                    </div>
+                    <div class="form-group">
+                        <label>选择新管理员</label>
+                        <select id="newAdminSelect">
+                            <!-- 管理员选项将通过JavaScript动态添加 -->
+                        </select>
+                    </div>
+                    <button class="add-btn" onclick="showTransferModal()">转让权限</button>
+                </div>
+            </div>
+            
+            <!-- 系统设置 -->
+            <div id="settings" class="content-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>系统设置</h3>
+                    </div>
+                    <div class="form-group">
+                        <label>俱乐部名称</label>
+                        <input type="text" id="clubName" value="好好俱乐部">
+                    </div>
+                    <div class="form-group">
+                        <label>最低提现金额</label>
+                        <input type="text" id="minWithdraw" value="50">
+                    </div>
+                    <div class="form-group">
+                        <label>押金金额</label>
+                        <input type="text" id="depositAmount" value="300">
+                    </div>
+                    <button class="add-btn" onclick="saveSettings()">保存设置</button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>管理员设置</h3>
+                    </div>
+                    <div class="form-group">
+                        <label>权限密码</label>
+                        <input type="password" id="accessCode" placeholder="请输入新的权限密码">
+                    </div>
+                    <div class="form-group">
+                        <label>确认权限密码</label>
+                        <input type="password" id="confirmAccessCode" placeholder="请确认新的权限密码">
+                    </div>
+                    <button class="add-btn" onclick="updateAccessCode()">更新权限密码</button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>邀请码管理</h3>
+                    </div>
+                    <p>当前管理员数量: <span id="adminCount">0</span></p>
+                    <p>邀请码: <span id="inviteCode">无</span></p>
+                    <button class="add-btn" onclick="generateInviteCode()">生成邀请码</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 添加成员模态框 -->
+    <div id="addMemberModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>添加成员</h3>
+            <div class="form-group">
+                <label>姓名</label>
+                <input type="text" id="memberName" placeholder="请输入成员姓名">
+            </div>
+            <div class="form-group">
+                <label>账号</label>
+                <input type="text" id="memberUsername" placeholder="请输入成员账号">
+            </div>
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" id="memberPassword" placeholder="请输入成员密码">
+            </div>
+            <div class="form-group">
+                <label>角色</label>
+                <select id="memberRole">
+                    <option value="member">普通成员</option>
+                    <option value="admin">管理员</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="hideAddMemberModal()">取消</button>
+                <button class="confirm-btn" onclick="addMember()">确认添加</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 权限转让模态框 -->
+    <div id="transferModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>权限转让</h3>
+            <p>确定要将管理员权限转让给所选用户吗？</p>
+            <p>转让后，您将失去管理员权限，新管理员将拥有完整的管理权限。</p>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="hideTransferModal()">取消</button>
+                <button class="confirm-btn" onclick="transferAdmin()">确认转让</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

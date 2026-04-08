@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="title">客户下单端口</view>
+  
+  <view class="order-form">
+    <view class="form-item">
+      <text class="label">订单名称</text>
+      <input class="input" placeholder="请输入订单名称" bindinput="onNameInput" />
+    </view>
+    
+    <view class="form-item">
+      <text class="label">订单金额</text>
+      <input class="input" type="number" placeholder="请输入订单金额" bindinput="onAmountInput" />
+    </view>
+    
+    <view class="form-item">
+      <text class="label">联系方式</text>
+      <input class="input" placeholder="请输入手机号" bindinput="onContactInput" />
+    </view>
+    
+    <button class="submit-btn" bindtap="submitOrder">提交订单</button>
+  </view>
+  
+  <view class="coupon-section">
+    <view class="section-header">
+      <text>我的优惠券</text>
+      <navigator url="/pages/client/coupon" class="more">查看全部</navigator>
+    </view>
+    <view class="coupon-list">
+      <block wx:for="{{availableCoupons}}" wx:key="id">
+        <view class="coupon-item">
+          <view class="coupon-info">
+            <text class="coupon-value">¥{{item.value}}</text>
+            <text class="coupon-name">{{item.name}}</text>
+          </view>
+          <text class="coupon-status">{{item.status}}</text>
+        </view>
+      </block>
+      <view wx:if="{{availableCoupons.length === 0}}" class="no-coupon">暂无可用优惠券</view>
+    </view>
+  </view>
+</view>

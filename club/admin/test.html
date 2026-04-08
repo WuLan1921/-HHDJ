@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .button {
+            padding: 10px 20px;
+            background-color: #7928ca;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .button:hover {
+            background-color: #6a1b9a;
+        }
+    </style>
+</head>
+<body>
+    <h1>管理员系统测试页面</h1>
+    
+    <div class="test-section">
+        <h2>登录测试</h2>
+        <p>点击以下按钮测试管理员登录功能：</p>
+        <button class="button" onclick="window.location.href='login.html'">前往管理员登录页面</button>
+        <button class="button" onclick="window.location.href='dashboard.html'">直接前往管理后台（需要先登录）</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>测试步骤</h2>
+        <ol>
+            <li>点击"前往管理员登录页面"按钮</li>
+            <li>确保输入框中已填充正确的凭证：
+                <ul>
+                    <li>管理员账号：HHDJ6689</li>
+                    <li>管理员密码：HHDJ111</li>
+                    <li>权限密码：123456789</li>
+                </ul>
+            </li>
+            <li>点击"立即登录"按钮</li>
+            <li>如果登录成功，应该会跳转到管理后台页面</li>
+            <li>在管理后台中，您应该能够看到成员管理、订单管理等功能</li>
+        </ol>
+    </div>
+    
+    <div class="test-section">
+        <h2>故障排除</h2>
+        <p>如果登录失败，请检查以下几点：</p>
+        <ul>
+            <li>确保所有输入框都已正确填充</li>
+            <li>确保浏览器支持JavaScript</li>
+            <li>确保浏览器允许本地存储（localStorage）</li>
+            <li>检查浏览器控制台是否有错误信息</li>
+        </ul>
+    </div>
+</body>
+</html>
